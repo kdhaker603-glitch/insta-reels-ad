@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  background:#0f0f0f;
+  color:white;
+  font-family:sans-serif;
+  text-align:center;
+}
+
+.box{
+  padding:20px;
+  margin-top:30%;
+}
+
+.btn{
+  display:block;
+  margin:10px auto;
+  padding:12px;
+  width:80%;
+  background:#ff004f;
+  border-radius:8px;
+  font-size:16px;
+}
+
+.loader{
+  display:none;
+  margin-top:20px;
+}
+
+.lock{
+  display:none;
+  margin-top:20px;
+  font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="step1">
+  <h2>💸 Aap daily ₹500 kama sakte ho?</h2>
+
+  <div class="btn" onclick="next()">👉 Haan</div>
+  <div class="btn" onclick="next()">👉 Nahi</div>
+</div>
+
+<div class="box loader" id="step2">
+  <h2>⏳ Checking your eligibility...</h2>
+</div>
+
+<div class="box lock" id="step3">
+  <h2>🔒 Result Ready!</h2>
+  <p>98% log yeh secret miss kar dete hain 😳</p>
+
+  <div class="btn" onclick="go()">🔓 Unlock Now</div>
+</div>
+
+<script src="/tracker.js"></script>
+
+<script>
+function next(){
+  document.getElementById("step1").style.display="none";
+  document.getElementById("step2").style.display="block";
+
+  if(typeof trackClick === "function") trackClick();
+
+  setTimeout(()=>{
+    document.getElementById("step2").style.display="none";
+    document.getElementById("step3").style.display="block";
+  }, 2000);
+}
+
+function go(){
+  if(typeof trackClick === "function") trackClick();
+
+  window.location.href="https://thermometeranalogyincomprehensible.com/f24t0iet?key=6526428c0f6b8ce14c2df48ed911e0ad";
+}
+</script>
+
+</body>
+</html>
