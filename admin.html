@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body style="background:black;color:white;font-family:sans-serif">
+
+<h2>Create Link</h2>
+
+<input id="video" placeholder="Video URL"><br><br>
+<input id="link" placeholder="Ad Link"><br><br>
+
+<button onclick="save()">Save</button>
+
+<script>
+function save(){
+  let v=document.getElementById("video").value;
+  let l=document.getElementById("link").value;
+
+  let data = JSON.parse(localStorage.getItem("links") || "[]");
+  data.push({video:v,link:l});
+  localStorage.setItem("links",JSON.stringify(data));
+
+  alert("Saved!");
+}
+</script>
+
+</body>
+</html>
