@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  background:#111;
+  color:white;
+  font-family:sans-serif;
+  text-align:center;
+}
+
+/* 🎯 Spin Button */
+.spin{
+  margin-top:40%;
+  background:#ff9800;
+  padding:15px;
+  border-radius:50px;
+  width:200px;
+  margin-left:auto;
+  margin-right:auto;
+  font-size:18px;
+}
+
+/* 🎉 Result */
+.result{
+  display:none;
+  margin-top:30%;
+}
+
+/* 🔥 Progress bar */
+.bar{
+  width:80%;
+  height:10px;
+  background:#333;
+  margin:20px auto;
+  border-radius:10px;
+}
+
+.fill{
+  width:0%;
+  height:100%;
+  background:#4caf50;
+  border-radius:10px;
+  transition:1s;
+}
+
+/* 🔒 Lock */
+.lock{
+  display:none;
+}
+
+/* CTA */
+.btn{
+  background:#ff004f;
+  padding:12px;
+  width:80%;
+  margin:20px auto;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="spin" onclick="spin()">🎯 Try Your Luck</div>
+
+<div class="result" id="result">
+  <h2>🎉 Congrats! You won ₹500</h2>
+
+  <div class="bar">
+    <div class="fill" id="fill"></div>
+  </div>
+
+  <p>⚡ Completing last step...</p>
+
+  <div class="lock" id="lock">
+    <p>🔒 Reward Locked!</p>
+    <div class="btn" onclick="go()">🔓 Claim Now</div>
+  </div>
+</div>
+
+<script src="/tracker.js"></script>
+
+<script>
+function spin(){
+  document.querySelector(".spin").style.display="none";
+  document.getElementById("result").style.display="block";
+
+  let fill = document.getElementById("fill");
+
+  let progress = 0;
+
+  let interval = setInterval(()=>{
+    progress += Math.random()*20;
+
+    if(progress >= 100){
+      progress = 100;
+      clearInterval(interval);
+
+      document.getElementById("lock").style.display="block";
+    }
+
+    fill.style.width = progress + "%";
+  }, 500);
+}
+
+// 🚀 Redirect
+function go(){
+  if(typeof trackClick === "function") trackClick();
+
+  window.location.href="https://thermometeranalogyincomprehensible.com/f24t0iet?key=6526428c0f6b8ce14c2df48ed911e0ad";
+}
+</script>
+
+</body>
+</html>
