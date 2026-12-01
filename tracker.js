@@ -4,11 +4,11 @@
 
 const adLinks = [
 
-  "https://thermometeranalogyincomprehensible.com/a6pknjkf2?key=7c216a87efb553d8394a8cb41f7a4316",
+  "https://auctionr.org/4/69e84d1b04b0c5b336b5c55ca9ec333e",
 
-  "https://thermometeranalogyincomprehensible.com/a6pknjkf2?key=7c216a87efb553d8394a8cb41f7a4316",
+  "https://auctionr.org/4/69e84d1b04b0c5b336b5c55ca9ec333e",
 
-  "https://thermometeranalogyincomprehensible.com/a6pknjkf2?key=7c216a87efb553d8394a8cb41f7a4316"
+  "https://auctionr.org/4/69e84d1b04b0c5b336b5c55ca9ec333e"
 
 ];
 
