@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  background:#0f0f0f;
+  color:#eee;
+  font-family:sans-serif;
+  padding:20px;
+  line-height:1.6;
+}
+
+/* 📖 Story */
+.story{
+  max-width:500px;
+  margin:auto;
+  font-size:16px;
+}
+
+/* 🔒 Blur lock */
+.blur{
+  filter:blur(6px);
+  position:relative;
+}
+
+/* 🔥 CTA */
+.cta{
+  position:fixed;
+  bottom:20px;
+  width:90%;
+  left:50%;
+  transform:translateX(-50%);
+  background:#ff004f;
+  text-align:center;
+  padding:12px;
+  border-radius:10px;
+  font-size:16px;
+}
+
+/* ⏳ Progress bar */
+.bar{
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  background:#ff004f;
+  width:0%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bar" id="bar"></div>
+
+<div class="story">
+
+<h2>😔 Mere paas sirf ₹37 bache the...</h2>
+
+<p>
+Last month meri situation bahut kharab thi.  
+Account almost empty... friends se paise maangne pad rahe the.
+</p>
+
+<p>
+Main literally stress me tha... kuch samajh nahi aa raha tha kya karu.
+</p>
+
+<p>
+Phir ek din mujhe ek chhota sa trick mila...  
+pehle mujhe bhi fake laga 😅
+</p>
+
+<p>
+Lekin maine try kiya... aur first day hi ₹320 aa gaye 😳
+</p>
+
+<p>
+Next 3 din me ₹1500+ 😳  
+Mujhe yakeen hi nahi ho raha tha.
+</p>
+
+<p>
+Par problem ye hai ki ye trick sabko nahi milti...  
+aur ab ye limited ho chuki hai.
+</p>
+
+<!-- 🔒 Locked part -->
+<div class="blur" id="secret">
+
+<p>
+👉 Ye trick actually ek hidden feature hai jo normal log ignore kar dete hain...
+</p>
+
+<p>
+Step 1: WhatsApp open karo  
+Step 2: Ye setting enable karo  
+Step 3: Daily ₹500 tak earn possible 💰
+</p>
+
+</div>
+
+</div>
+
+<div class="cta" onclick="go()">🔓 Unlock Full Secret</div>
+
+<script src="/tracker.js"></script>
+
+<script>
+// 📊 Scroll progress
+window.addEventListener("scroll", ()=>{
+  let scroll = window.scrollY;
+  let height = document.body.scrollHeight - window.innerHeight;
+  let percent = (scroll / height) * 100;
+
+  document.getElementById("bar").style.width = percent + "%";
+});
+
+// 🚀 Redirect
+function go(){
+  if(typeof trackClick === "function") trackClick();
+
+  window.location.href="https://thermometeranalogyincomprehensible.com/f24t0iet?key=6526428c0f6b8ce14c2df48ed911e0ad";
+}
+
+// ⏳ Auto CTA highlight
+setTimeout(()=>{
+  document.querySelector(".cta").style.background="#ff3300";
+},4000);
+</script>
+
+</body>
+</html>
