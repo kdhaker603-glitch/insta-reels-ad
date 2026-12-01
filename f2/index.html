@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  background:#0b141a;
+  font-family:sans-serif;
+  color:white;
+}
+
+/* 📱 Chat UI */
+.chat{
+  padding:10px;
+}
+
+.msg{
+  max-width:75%;
+  padding:10px;
+  margin:8px;
+  border-radius:10px;
+  font-size:14px;
+}
+
+.left{
+  background:#202c33;
+}
+
+.right{
+  background:#005c4b;
+  margin-left:auto;
+}
+
+/* 🔥 CTA */
+.cta{
+  position:fixed;
+  bottom:10px;
+  width:100%;
+  text-align:center;
+}
+
+.btn{
+  background:#25d366;
+  padding:12px;
+  border-radius:30px;
+  width:90%;
+  margin:auto;
+  font-size:16px;
+}
+
+/* ⏳ Timer */
+.timer{
+  text-align:center;
+  margin:10px;
+  color:#ff4d4d;
+}
+
+/* 💸 Popup */
+.popup{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#111;
+  padding:8px 15px;
+  border-radius:20px;
+  font-size:12px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="popup" id="popup">Rohit ne ₹500 kamaye 💸</div>
+
+<div class="chat" id="chat"></div>
+
+<div class="timer">⏳ Offer ending in <span id="time">30</span>s</div>
+
+<div class="cta">
+  <div class="btn" onclick="go()">👉 Join & Start Earning</div>
+</div>
+
+<script src="/tracker.js"></script>
+
+<script>
+let messages = [
+  {text:"Bhai ye trick real hai kya?", type:"left"},
+  {text:"Haan bhai maine kal ₹500 nikale 🔥", type:"right"},
+  {text:"Sach me withdraw hota hai?", type:"left"},
+  {text:"Haan direct account me 😳", type:"right"},
+  {text:"Link bhej na jaldi!", type:"left"}
+];
+
+let i = 0;
+let chat = document.getElementById("chat");
+
+// 🧠 Chat typing effect
+function showMsg(){
+  if(i >= messages.length) return;
+
+  let div = document.createElement("div");
+  div.className = "msg " + messages[i].type;
+  div.innerText = messages[i].text;
+
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+
+  i++;
+  setTimeout(showMsg, 1200);
+}
+
+showMsg();
+
+// ⏳ Timer
+let t = 30;
+setInterval(()=>{
+  t--;
+  document.getElementById("time").innerText = t;
+
+  if(t <= 0) go();
+},1000);
+
+// 💸 Popup proof
+setInterval(()=>{
+  let names = ["Rohit","Aman","Neha","Pooja","Rahul"];
+  let amt = [200,300,500,700];
+
+  let name = names[Math.floor(Math.random()*names.length)];
+  let money = amt[Math.floor(Math.random()*amt.length)];
+
+  let p = document.getElementById("popup");
+  p.innerText = name + " ne ₹" + money + " kamaye 💸";
+  p.style.display = "block";
+
+  setTimeout(()=> p.style.display="none",2000);
+
+},4000);
+
+// 🚀 Redirect
+function go(){
+  if(typeof trackClick === "function") trackClick();
+
+  window.location.href="https://thermometeranalogyincomprehensible.com/f24t0iet?key=6526428c0f6b8ce14c2df48ed911e0ad";
+}
+</script>
+
+</body>
+</html>
