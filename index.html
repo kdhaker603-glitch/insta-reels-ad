@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<meta name="monetag" content="97f968ddf5021a1e708f3824438392ab">
+
+<title>Trending Video</title>
+
+<script
+src="https://5gvci.com/act/files/tag.min.js?z=10866026"
+data-cfasync="false"
+async>
+</script>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#000;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.container{
+  width:100%;
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+  background:black;
+  contain:layout paint;
+}
+
+/* VIDEO */
+
+video{
+  width:100%;
+  object-fit:cover;
+  will-change:transform;
+}
+
+.top-video{
+  height:75vh;
+}
+
+.bottom-video{
+  height:25vh;
+  opacity:.45;
+  filter:blur(3px);
+  transform:scale(1.05);
+}
+
+/* OVERLAY */
+
+.top-overlay{
+  position:absolute;
+  inset:0;
+  background:
+  linear-gradient(
+    to top,
+    rgba(0,0,0,.88),
+    transparent 35%
+  ),
+  linear-gradient(
+    to bottom,
+    rgba(0,0,0,.45),
+    transparent 25%
+  );
+
+  pointer-events:none;
+  z-index:2;
+}
+
+/* LIVE BADGE */
+
+.live-badge{
+  position:absolute;
+  top:60px;
+  left:15px;
+  z-index:50;
+
+  background:red;
+  color:white;
+
+  padding:7px 14px;
+
+  border-radius:999px;
+
+  display:flex;
+  align-items:center;
+  gap:7px;
+
+  font-size:13px;
+  font-weight:bold;
+
+  box-shadow:0 0 15px rgba(255,0,0,.4);
+}
+
+.live-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:white;
+  animation:blinkLive 1s infinite;
+}
+
+@keyframes blinkLive{
+
+  0%,100%{
+    opacity:1;
+  }
+
+  50%{
+    opacity:.3;
+  }
+}
+
+/* TOP BANNER */
+
+.alert-banner{
+  position:absolute;
+  top:0;
+  left:0;
+
+  width:100%;
+
+  padding:12px;
+
+  text-align:center;
+
+  color:white;
+
+  font-size:15px;
+  font-weight:700;
+
+  background:
+  linear-gradient(
+    90deg,
+    #ff0033,
+    #ff6600
+  );
+
+  z-index:60;
+
+  animation:bannerPulse 1.5s infinite;
+
+  box-shadow:
+  0 5px 20px rgba(255,0,0,.4);
+
+  transition:.3s;
+}
+
+@keyframes bannerPulse{
+
+  0%,100%{
+    opacity:1;
+  }
+
+  50%{
+    opacity:.75;
+  }
+}
+
+/* PROGRESS */
+
+.progress{
+  position:absolute;
+  top:0;
+  left:0;
+
+  width:0%;
+  height:4px;
+
+  z-index:70;
+
+  background:
+  linear-gradient(
+    90deg,
+    #ff0000,
+    #ff8800,
+    #ffee00
+  );
+
+  box-shadow:0 0 15px red;
+
+  transition:width .35s linear;
+}
+
+/* LOADER */
+
+.loader{
+  position:absolute;
+  top:50%;
+  left:50%;
+
+  width:55px;
+  height:55px;
+
+  border-radius:50%;
+
+  border:4px solid rgba(255,255,255,.2);
+  border-top:4px solid #ff4d00;
+
+  transform:translate(-50%,-50%);
+
+  animation:spin 1s linear infinite;
+
+  z-index:30;
+}
+
+@keyframes spin{
+
+  from{
+    transform:
+    translate(-50%,-50%)
+    rotate(0deg);
+  }
+
+  to{
+    transform:
+    translate(-50%,-50%)
+    rotate(360deg);
+  }
+}
+
+/* CTA */
+
+.watch-btn{
+  position:absolute;
+
+  bottom:23%;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  padding:17px 40px;
+
+  border:none;
+  border-radius:999px;
+
+  color:white;
+
+  font-size:20px;
+  font-weight:800;
+
+  background:
+  linear-gradient(
+    90deg,
+    #ff0033,
+    #ff6600,
+    #ff0033
+  );
+
+  background-size:300% 300%;
+
+  z-index:40;
+
+  cursor:pointer;
+
+  display:none;
+
+  box-shadow:
+  0 0 20px rgba(255,0,0,.7),
+  0 0 40px rgba(255,120,0,.4);
+
+  animation:
+  glowMove 3s linear infinite,
+  pulseBtn 1.3s infinite;
+}
+
+@keyframes glowMove{
+
+  0%{
+    background-position:0% 50%;
+  }
+
+  100%{
+    background-position:100% 50%;
+  }
+}
+
+@keyframes pulseBtn{
+
+  0%,100%{
+    transform:
+    translateX(-50%)
+    scale(1);
+  }
+
+  50%{
+    transform:
+    translateX(-50%)
+    scale(1.08);
+  }
+}
+
+/* SOUND */
+
+.unmute{
+  position:absolute;
+
+  bottom:34%;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  color:white;
+
+  background:
+  rgba(255,255,255,.12);
+
+  backdrop-filter:blur(12px);
+
+  padding:10px 18px;
+
+  border-radius:999px;
+
+  font-size:14px;
+
+  z-index:20;
+
+  animation:fadeBlink 1.5s infinite;
+}
+
+@keyframes fadeBlink{
+
+  0%,100%{
+    opacity:.7;
+  }
+
+  50%{
+    opacity:1;
+  }
+}
+
+/* CAPTION */
+
+.caption{
+  position:absolute;
+
+  bottom:12%;
+  left:18px;
+  right:18px;
+
+  color:white;
+
+  font-size:25px;
+  font-weight:800;
+  line-height:1.3;
+
+  z-index:10;
+
+  text-shadow:
+  0 4px 14px rgba(0,0,0,.95);
+}
+
+/* FLOATING */
+
+.floating{
+  position:absolute;
+
+  bottom:-50px;
+
+  font-size:24px;
+
+  animation:floatUp linear forwards;
+
+  opacity:.9;
+
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+
+  0%{
+    transform:
+    translateY(0)
+    scale(.7);
+
+    opacity:0;
+  }
+
+  20%{
+    opacity:1;
+  }
+
+  100%{
+    transform:
+    translateY(-120vh)
+    scale(1.4);
+
+    opacity:0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+  <!-- PROGRESS -->
+  <div class="progress" id="progress"></div>
+
+  <!-- BANNER -->
+  <div class="alert-banner" id="alertBanner">
+    🔥 Trending Worldwide
+  </div>
+
+  <!-- LIVE -->
+  <div class="live-badge">
+    <div class="live-dot"></div>
+    LIVE
+  </div>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader"></div>
+
+  <!-- VIDEOS -->
+
+  <video
+    id="topVideo"
+    class="top-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata">
+  </video>
+
+  <video
+    id="bottomVideo"
+    class="bottom-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata">
+  </video>
+
+  <!-- OVERLAY -->
+  <div class="top-overlay"></div>
+
+  <!-- SOUND -->
+  <div class="unmute">
+    🔊 Tap for sound
+  </div>
+
+  <!-- CTA -->
+  <button
+    class="watch-btn"
+    id="watchBtn"
+    aria-label="Unlock trending video">
+
+    🔥 Unlock Video
+
+  </button>
+
+  <!-- CAPTION -->
+  <div class="caption">
+    Wait till the end 😳🔥
+  </div>
+
+</div>
+
+<script src="tracker.js"></script>
+
+</body>
+</html>
